@@ -1,0 +1,110 @@
+[
+  {
+    "name": "کاپوچینو",
+    "ingredients": "اسپرسو، شیر و فوم شیر",
+    "price": 125,
+    "category": 1,
+    "english": "Cappuccino",
+    "description": "جرعهٔ اول با فوم مخملی شروع می‌شه و تلخی ملایم قهوه آخرش می‌مونه.",
+    "image": ""
+  },
+  {
+    "name": "آیس کارامل لاته",
+    "ingredients": "اسپرسو، شیر، کارامل و یخ",
+    "price": 165,
+    "category": 2,
+    "english": "Iced Caramel Latte",
+    "description": "کارامل بین لایه‌های شیر سرد و قهوه می‌پیچه و یه شیرینی ملایم به جا می‌ذاره.",
+    "image": ""
+  },
+  {
+    "name": "چیزکیک سن سباستین",
+    "ingredients": "پنیر خامه‌ای، تخم‌مرغ و وانیل",
+    "price": 185,
+    "category": 5,
+    "english": "San Sebastián",
+    "description": "زیر رویهٔ کاراملی و برشته، یه بافت نرم و خامه‌ای با عطر وانیل منتظرته.",
+    "image": ""
+  },
+  {
+    "name": "کروسان پسته",
+    "ingredients": "کروسان کره‌ای با کرم پسته",
+    "price": 195,
+    "category": 5,
+    "english": "Pistachio Croissant",
+    "description": "لایه‌های ترد و کره‌ای با مغز لطیف پسته، کنار یه اسپرسوی داغ می‌چسبه.",
+    "image": ""
+  },
+  {
+    "name": "اسپرسو دبل",
+    "ingredients": "دو شات اسپرسو",
+    "price": 90,
+    "category": 1,
+    "english": "Double Espresso",
+    "description": "کوتاه و غلیظ، با عطر پررنگ قهوه و تلخی موندگار.",
+    "image": ""
+  },
+  {
+    "name": "هات چاکلت",
+    "ingredients": "شکلات تلخ، شیر و خامه",
+    "price": 145,
+    "category": 3,
+    "english": "Hot Chocolate",
+    "description": "گرم و غلیظ با طعم عمیق شکلات تلخ و لطافت شیر.",
+    "image": ""
+  },
+  {
+    "name": "چای ایرانی",
+    "ingredients": "چای سیاه لاهیجان، یک قوری",
+    "price": 95,
+    "category": 3,
+    "english": "Persian Tea",
+    "description": "یه قوری چای خوش‌رنگ و کمی گس، برای وقتی که عجله‌ای نداری.",
+    "image": ""
+  },
+  {
+    "name": "آیس ماچا لاته",
+    "ingredients": "ماچا، شیر و یخ",
+    "price": 175,
+    "category": 2,
+    "english": "Iced Matcha Latte",
+    "description": "طعم گیاهی ماچا با شیر سرد ملایم می‌شه و آخرش کمی گسی می‌مونه.",
+    "image": ""
+  },
+  {
+    "name": "موهیتو",
+    "ingredients": "لیموی تازه، نعناع و سودا",
+    "price": 135,
+    "category": 4,
+    "english": "Mojito",
+    "description": "اول عطر نعناع رو حس می‌کنی، بعد ترشی لیمو و قلقلک حباب‌های سودا.",
+    "image": ""
+  },
+  {
+    "name": "اسموتی توت‌فرنگی",
+    "ingredients": "توت‌فرنگی، موز و ماست",
+    "price": 155,
+    "category": 4,
+    "english": "Strawberry Smoothie",
+    "description": "ترشی توت‌فرنگی و شیرینی موز توی یه ترکیب خنک و خامه‌ای.",
+    "image": ""
+  },
+  {
+    "name": "کیک شکلاتی",
+    "ingredients": "کیک کاکائویی با گاناش شکلات",
+    "price": 165,
+    "category": 5,
+    "english": "Chocolate Cake",
+    "description": "بین لایه‌های نرم کیک، گاناش غلیظی هست که آروم توی دهنت آب می‌شه.",
+    "image": ""
+  },
+  {
+    "name": "تست آووکادو",
+    "ingredients": "نان تست، آووکادو و تخم‌مرغ",
+    "price": 245,
+    "category": 6,
+    "english": "Avocado Toast",
+    "description": "روی نون برشته، آووکادوی نرم و زردهٔ تخم‌مرغ با هم ترکیب می‌شن.",
+    "image": ""
+  }
+]
