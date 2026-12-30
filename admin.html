@@ -40,7 +40,7 @@ addEventListener('pageshow',syncMode)
 @media(max-width:440px){header{gap:7px}h1{font-size:19px;margin:0}a{font-size:14px}header{margin-bottom:14px}}
 </style>
 <header><h1>ویرایش منوی گندم</h1><a href="./">منوی عمومی ↗</a><button type="button" id="mode" onclick="toggleTheme()" aria-label="تغییر تم"><svg viewBox="0 0 24 24"><path class="moon" d="M21 13A9 9 0 1 1 11 3a7.3 7.3 0 0 0 10 10Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></g></svg></button></header>
-<p>تغییرات روی همین مرورگر می‌مونه. برای نمایش به مشتری‌ها، مرحلهٔ انتشار رو هم انجام بده.</p>
+<p>با «ذخیره و انتشار» همهٔ تغییرات پیش‌نویس روی منوی عمومی اعمال می‌شه.</p>
 <div id="notice" role="status">در حال دریافت منو…</div>
 <form id="edit"><fieldset disabled>
 <button type="button" id="newItem" class="solid" style="width:100%;font-size:16px">＋ افزودن آیتم جدید</button>
@@ -51,14 +51,13 @@ addEventListener('pageshow',syncMode)
 <div class="fields"><label>قیمت به هزار تومان<input id="price" inputmode="numeric" required maxlength="7"></label><label>دسته‌بندی<select id="category"></select></label></div>
 <label>توضیح کوتاه<textarea id="description" rows="2" maxlength="230"></textarea></label>
 <label>ترکیبات<textarea id="ingredients" rows="2" required maxlength="300"></textarea></label>
-<div class="actions"><button class="solid" id="saveItem">ذخیره پیش‌نویس</button><button type="button" id="preview">پیش‌نمایش منو ↗</button></div>
+<div class="actions"><button id="saveItem">ذخیره پیش‌نویس</button><button type="button" id="preview">پیش‌نمایش منو ↗</button></div>
 </fieldset></form>
-<section><h2>انتشار روی سایت</h2><p>فقط کسی که دسترسی نوشتن در مخزن گیت‌هاب داره می‌تونه تغییرات رو منتشر کنه.</p>
-<ol><li>فایل منو رو بگیر. نام فایل باید دقیقاً <bdi>menu.json</bdi> باشه.</li><li>صفحهٔ بارگذاری گیت‌هاب رو باز کن و با <bdi>Choose your files</bdi> همین فایل رو انتخاب کن.</li><li>روی <bdi>Commit changes</bdi> در شاخهٔ <bdi>main</bdi> بزن. بعد از انتشار، سایت رو تازه کن.</li></ol>
-<div class="actions"><button class="solid" id="download" disabled>۱. دریافت فایل منو</button><a href="https://github.com/todos125m/gandom-cafe/upload/main" target="_blank" rel="noopener">۲. بارگذاری در گیت‌هاب ↗</a><button class="danger" id="undo">حذف پیش‌نویس</button></div></section>
-<script src="catalog.js?v=2"></script><script>
+<section><h2>انتشار روی سایت</h2><label>رمز انتشار<input id="pass" type="password" dir="ltr" autocomplete="off" placeholder="••••••••••••••••"></label><small>رمز فقط تا وقتی این صفحه بازه در فرم می‌مونه.</small>
+<div class="actions"><button class="solid" style="margin:12px 0;width:100%" id="download" disabled>ذخیره و انتشار</button><button class="danger" id="undo">حذف پیش‌نویس</button></div></section>
+<script src="live-menu.js"></script><script>
 const $=id=>document.getElementById(id),show=s=>$('notice').textContent=s,form=$('edit'),pick=$('pick'),fields=['name','english','category','price','description','ingredients']
-let previous=0,rows,idx=0,img='',dirty=false,busy=false,base
+let stale=false,previous=0,rows,idx=0,img='',dirty=false,busy=false,base
 const lock=b=>{busy=b;form.querySelector('fieldset').disabled=b;$('download').disabled=b}
 function paint(){
  const photo=$('photo')
@@ -93,7 +92,7 @@ async function start(){
  const current=await published();base=JSON.stringify(current)
  let stored=await draftStore('get')
  let use=stored&&JSON.stringify(stored)!==base
- if(use&&await draftStore('getBase')!==base)use=confirm('منوی عمومی تغییر کرده. پیش‌نویس قبلی رو باز کنیم؟ لغو یعنی نمایش نسخهٔ عمومی.')
+ if(use&&await draftStore('getBase')!==base)stale=use=confirm('منوی عمومی تغییر کرده. پیش‌نویس قبلی رو باز کنیم؟ لغو یعنی نمایش نسخهٔ عمومی.')
  rows=use?stored:current
  $('category').replaceChildren(...categories.slice(1).map((n,i)=>new Option(n,i+1)))
  display();lock(false);show(use?'پیش‌نویس این دستگاه باز شد.':'نسخهٔ منتشرشده آمادهٔ ویرایشه.')
@@ -124,17 +123,31 @@ async function save(){
  if(!/^\d{1,7}$/.test(price)||!row.name||!row.ingredients){show('نام و ترکیبات رو بنویس و قیمت رو با عدد صحیح وارد کن.');return false}
  const adding=idx===rows.length;const next=rows.slice();next[idx]={...row,price:Number(price),category:+row.category,image:img}
  lock(true)
- try{await draftStore('save',next,base);rows=next;display();show(adding?row.name+' به پیش‌نویس اضافه شد.':'پیش‌نویس روی این دستگاه ذخیره شد.');return true}
+ try{await draftStore('save',next,stale?'stale':base);rows=next;display();show(adding?row.name+' به پیش‌نویس اضافه شد.':'پیش‌نویس روی این دستگاه ذخیره شد.');return true}
  catch{show('ذخیره انجام نشد. فضای ذخیره‌سازی مرورگر رو بررسی کن.');return false}
  finally{lock(false)}
 }
 form.onsubmit=e=>{e.preventDefault();save()}
 $('preview').onclick=async()=>{if(await save())location.href='./?preview'}
 $('download').onclick=async()=>{
+ if(stale||!revision){show('این پیش‌نویس قدیمیه. قبل از انتشار نسخهٔ جدید سایت رو باز کن.');return}
+ if(!$('pass').value){show('رمز انتشار رو وارد کن.');$('pass').focus();return}
  if(!await save())return
- try{if(JSON.stringify(await published())!==base&&!confirm('منوی عمومی تغییر کرده. فایل فعلی ممکنه تغییرات دیگران رو جایگزین کنه. ادامه می‌دی؟'))return}catch{show('ارتباط با سایت برقرار نشد. دوباره امتحان کن.');return}
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(rows,null,2)],{type:'application/json'}));a.download='menu.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+ lock(true);show('در حال انتشار…')
+ try{
+ const res=await fetch(endpoint,{method:'PUT',redirect:'error',signal:AbortSignal.timeout(45000),headers:{Authorization:'Bearer '+encodeURIComponent($('pass').value),'If-Match':revision,'Content-Type':'application/json'},body:JSON.stringify(rows)})
+ if(res.status===429){show('تعداد تلاش‌ها زیاد بوده. چند دقیقه دیگه دوباره امتحان کن.');return}
+ if(res.status===403){$('pass').value='';show('رمز انتشار پذیرفته نشد.');return}
+ if(res.status===409){stale=true;show('منو روی دستگاه دیگه‌ای تغییر کرده. صفحه رو تازه کن.');return}
+ if(res.status===413||res.status===422){show('حجم عکس‌ها یا اطلاعات آیتم‌ها رو بررسی کن.');return}
+ if(!res.ok)throw Error()
+ revision=res.headers.get('etag');base=JSON.stringify(rows)
+ await draftStore('delete').catch(()=>{})
+ show('تغییرات منتشر شد. منوی عمومی رو تازه کن.')
+ }catch{show('انتشار تأیید نشد. پیش‌نویس ذخیره شده، منوی عمومی رو بررسی کن.')}
+ finally{lock(false)}
 }
 $('undo').onclick=async()=>{if(!busy&&confirm('پیش‌نویس این دستگاه پاک بشه؟')){await draftStore('delete');location.reload()}}
+addEventListener('pagehide',()=>{$('pass').value=''})
 start()
 </script></html>
