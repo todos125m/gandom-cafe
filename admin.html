@@ -1,8 +1,8 @@
-<!DOCTYPE html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#f8f5eb"><script>
+<!DOCTYPE html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#faf7f2"><script>
 function setMode(dark){
  document.documentElement.classList.toggle('dark',dark)
  const color=document.querySelector('meta[name="theme-color"]')
- if(color)color.content=dark?'#111c18':'#f8f5eb'
+ if(color)color.content=dark?'#171617':'#faf7f2'
  const b=document.getElementById('mode')
  if(b)b.title=b.ariaLabel=dark?'حالت روشن':'حالت تاریک'
 }
@@ -19,24 +19,24 @@ addEventListener('pageshow',syncMode)
 #mode{display:grid;place-items:center;background:none;color:inherit;border:1px solid #94856366;padding:0;border-radius:50%;width:37px;height:37px;flex:none;cursor:pointer}
 #mode svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
 #mode .sun,.dark #mode .moon{display:none}.dark #mode .sun{display:block}
-.dark{color-scheme:dark;--line:#3e4b41;--gold:#efc887}
-.dark body{background:#111c18;color:#f8f2df}
-.dark #mode{color:#f1ca83;background:#25352c}
+.dark{color-scheme:dark;--line:#444043;--gold:#e3c18c}
+.dark body{background:#171617;color:#f6f1eb}
+.dark #mode{color:#f1ca83;background:#2d2928}
 .full-frame{display:grid;position:absolute;inset:0;overflow:hidden;isolation:isolate;place-items:center}
 .full-frame:before{content:"";position:absolute;inset:-15%;background:var(--back) center/cover;filter:blur(15px) brightness(.72);z-index:-1}
 .full-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 </style><title>ویرایش منو | گندم</title>
 <style>
-*{box-sizing:border-box}body{color:#20392c;background:#f8f5eb;font:16px/1.9 'Segoe UI',Tahoma,sans-serif;margin:auto;width:min(94%,740px);padding:24px 0 60px}header,.actions,.fields{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between}h1,h2,p{margin:0 0 10px}h1{font-size:24px}h2{font-size:19px}a{color:#28533c}form,section{margin-top:16px;border:1px solid #e2ddcd;border-radius:20px;background:#fffef9;padding:clamp(15px,4vw,26px)}label{display:block;font-weight:600;margin:10px 0;flex:1 1 200px}select,input,textarea,button,.actions a{font:inherit;color:inherit;background:white;border:1px solid #d6d5c9;border-radius:11px;padding:8px 12px;width:100%}input,textarea,select{font-weight:400;display:block}button,.actions a{cursor:pointer;width:auto;text-decoration:none;font-size:14px;font-weight:bold}.solid{background:#234632;color:#fff;border-color:#234632}#photo{background:#f3eddd url(menu.jpg) var(--x) var(--y)/402% auto;width:126px;aspect-ratio:1;border-radius:14px;flex:none}.fields>div:last-child{flex:1;min-width:175px}input[type=file]{font-size:13px;padding:5px}small,p,ol{font-size:14px;color:#555e52}ol{padding-right:19px}#notice{position:sticky;top:0;background:#264432;color:white;font-size:14px;padding:9px 14px;border-radius:10px;z-index:1}#notice:empty{display:none}button:disabled{opacity:.45}fieldset{border:none;padding:0;margin:0;min-width:0}.danger{color:#973e2e}summary{cursor:pointer}
+*{box-sizing:border-box}body{color:#2c2623;background:#faf7f2;font:16px/1.9 'Segoe UI',Tahoma,sans-serif;margin:auto;width:min(94%,740px);padding:24px 0 60px}header,.actions,.fields{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between}h1,h2,p{margin:0 0 10px}h1{font-size:24px}h2{font-size:19px}a{color:#795532}form,section{margin-top:16px;border:1px solid #e2ddcd;border-radius:20px;background:#fffef9;padding:clamp(15px,4vw,26px)}label{display:block;font-weight:600;margin:10px 0;flex:1 1 200px}select,input,textarea,button,.actions a{font:inherit;color:inherit;background:white;border:1px solid #d6d5c9;border-radius:11px;padding:8px 12px;width:100%}input,textarea,select{font-weight:400;display:block}button,.actions a{cursor:pointer;width:auto;text-decoration:none;font-size:14px;font-weight:bold}.solid{background:#332b27;color:#fff;border-color:#332b27}#photo{background:#f3eddd url(menu.jpg) var(--x) var(--y)/402% auto;width:126px;aspect-ratio:1;border-radius:14px;flex:none}.fields>div:last-child{flex:1;min-width:175px}input[type=file]{font-size:13px;padding:5px}small,p,ol{font-size:14px;color:#655d57}ol{padding-right:19px}#notice{position:sticky;top:0;background:#f0e7d9;color:#654b32;font-size:14px;padding:9px 14px;border-radius:10px;z-index:1}#notice:empty{display:none}button:disabled{opacity:.45}fieldset{border:none;padding:0;margin:0;min-width:0}.danger{color:#973e2e}summary{cursor:pointer}
 
 #photo{position:relative;overflow:hidden}
-.dark form,.dark section{background:#192921;border-color:#374c40}
-.dark small,.dark p,.dark ol{color:#c8d1c5}
+.dark form,.dark section{background:#222123;border-color:#39373a}
+.dark small,.dark p,.dark ol{color:#d0c9c3}
 .dark a{color:#ecc78e}
-.dark select,.dark input,.dark textarea,.dark button,.dark .actions a{background:#101c17;border-color:#425546;color:#f8f2df}
-.dark .solid{background:#eac587;color:#192820}
+.dark select,.dark input,.dark textarea,.dark button,.dark .actions a{background:#19181a;border-color:#484448;color:#f6f1eb}
+.dark .solid{background:#e1be89;color:#241e1a}
 .dark .danger{color:#ffab96}
-.dark #notice{background:#305440}
+.dark #notice{background:#302a26;color:#e8cea5;border:1px solid #514333}
 @media(max-width:440px){header{gap:7px}h1{font-size:19px;margin:0}a{font-size:14px}header{margin-bottom:14px}}
 </style>
 <header><h1>ویرایش منوی گندم</h1><a href="./">منوی عمومی ↗</a><button type="button" id="mode" onclick="toggleTheme()" aria-label="تغییر تم"><svg viewBox="0 0 24 24"><path class="moon" d="M21 13A9 9 0 1 1 11 3a7.3 7.3 0 0 0 10 10Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></g></svg></button></header>
@@ -98,7 +98,7 @@ $('file').onchange=async()=>{
  catch{const url=URL.createObjectURL(f);try{im=new Image();im.src=url;await im.decode()}finally{URL.revokeObjectURL(url)}}
  const ratio=Math.min(1,1000/Math.max(im.width,im.height)),c=document.createElement('canvas')
  c.width=Math.max(1,Math.round(im.width*ratio));c.height=Math.max(1,Math.round(im.height*ratio))
- const ctx=c.getContext('2d');ctx.fillStyle='#f8f5eb';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(im,0,0,c.width,c.height);im.close?.()
+ const ctx=c.getContext('2d');ctx.fillStyle='#faf7f2';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(im,0,0,c.width,c.height);im.close?.()
  let quality=.87;do{img=c.toDataURL('image/jpeg',quality);quality-=.1}while(img.length>360000&&quality>.45);paint();dirty=true;show('عکس آماده شد. پیش‌نویس رو ذخیره کن.')
  }catch{show('این عکس باز نشد. یک عکس JPG، PNG یا WebP زیر ۲۵ مگابایت انتخاب کن.');$('file').value=''}
  finally{lock(false)}
