@@ -246,7 +246,7 @@ article .fav{width:28px;height:28px;top:11px;left:10px}
 <section class="story"><h2>سر میز گندم</h2><p>بعضی صبح‌ها با صدای شکستن پوستهٔ کروسان شروع می‌شن، بعضی عصرها با یه قوری چای و حرف‌هایی که تموم نمی‌شن. اینجا برای هر دو وقت داریم. اگه دلت یه ترکیب تازه می‌خواد، این بار کنار قهوه‌ات یه برش سن سباستین رو امتحان کن.</p><a href="https://www.instagram.com/caffee_gandom/?hl=en" dir="ltr" target="_blank" rel="noopener">@caffee_gandom</a></section></main>
 <footer><span>کافه گندم ‌ • ‌ منوی نمونه</span><span>همه قیمت‌ها به هزار تومان است</span></footer>
 <dialog><button class="close" aria-label="بستن" onclick="modal.close()" data-icon="close"></button><div id="panel"></div></dialog>
-<script src="catalog.js"></script><script>const details=[["Cappuccino","جرعهٔ اول با فوم مخملی شروع می‌شه و تلخی ملایم قهوه آخرش می‌مونه."],["Iced Caramel Latte","کارامل بین لایه‌های شیر سرد و قهوه می‌پیچه و یه شیرینی ملایم به جا می‌ذاره."],["San Sebastián","زیر رویهٔ کاراملی و برشته، یه بافت نرم و خامه‌ای با عطر وانیل منتظرته."],["Pistachio Croissant","لایه‌های ترد و کره‌ای با مغز لطیف پسته، کنار یه اسپرسوی داغ می‌چسبه."],["Double Espresso","کوتاه و غلیظ، با عطر پررنگ قهوه و تلخی موندگار."],["Hot Chocolate","گرم و غلیظ با طعم عمیق شکلات تلخ و لطافت شیر."],["Persian Tea","یه قوری چای خوش‌رنگ و کمی گس، برای وقتی که عجله‌ای نداری."],["Iced Matcha Latte","طعم گیاهی ماچا با شیر سرد ملایم می‌شه و آخرش کمی گسی می‌مونه."],["Mojito","اول عطر نعناع رو حس می‌کنی، بعد ترشی لیمو و قلقلک حباب‌های سودا."],["Strawberry Smoothie","ترشی توت‌فرنگی و شیرینی موز توی یه ترکیب خنک و خامه‌ای."],["Chocolate Cake","بین لایه‌های نرم کیک، گاناش غلیظی هست که آروم توی دهنت آب می‌شه."],["Avocado Toast","روی نون برشته، آووکادوی نرم و زردهٔ تخم‌مرغ با هم ترکیب می‌شن."]];
+<script src="catalog.js?v=2"></script><script>const details=[["Cappuccino","جرعهٔ اول با فوم مخملی شروع می‌شه و تلخی ملایم قهوه آخرش می‌مونه."],["Iced Caramel Latte","کارامل بین لایه‌های شیر سرد و قهوه می‌پیچه و یه شیرینی ملایم به جا می‌ذاره."],["San Sebastián","زیر رویهٔ کاراملی و برشته، یه بافت نرم و خامه‌ای با عطر وانیل منتظرته."],["Pistachio Croissant","لایه‌های ترد و کره‌ای با مغز لطیف پسته، کنار یه اسپرسوی داغ می‌چسبه."],["Double Espresso","کوتاه و غلیظ، با عطر پررنگ قهوه و تلخی موندگار."],["Hot Chocolate","گرم و غلیظ با طعم عمیق شکلات تلخ و لطافت شیر."],["Persian Tea","یه قوری چای خوش‌رنگ و کمی گس، برای وقتی که عجله‌ای نداری."],["Iced Matcha Latte","طعم گیاهی ماچا با شیر سرد ملایم می‌شه و آخرش کمی گسی می‌مونه."],["Mojito","اول عطر نعناع رو حس می‌کنی، بعد ترشی لیمو و قلقلک حباب‌های سودا."],["Strawberry Smoothie","ترشی توت‌فرنگی و شیرینی موز توی یه ترکیب خنک و خامه‌ای."],["Chocolate Cake","بین لایه‌های نرم کیک، گاناش غلیظی هست که آروم توی دهنت آب می‌شه."],["Avocado Toast","روی نون برشته، آووکادوی نرم و زردهٔ تخم‌مرغ با هم ترکیب می‌شن."]];
 const items=[
 ['کاپوچینو','اسپرسو، شیر و فوم شیر',125,1],
 ['آیس کارامل لاته','اسپرسو، شیر، کارامل و یخ',165,2],
@@ -281,18 +281,19 @@ document.querySelectorAll('[data-icon]').forEach(b=>b.insertAdjacentHTML('afterb
 const names=categories
 const $=s=>document.querySelector(s),modal=$('dialog'),q=$('input'),panel=$('#panel'),fa=n=>n.toLocaleString('fa-IR')
 let cat=0,bag={},likes=[],openBag=false
-try{[bag,likes]=JSON.parse(localStorage.gandom1||'[{},[]]')}catch{}
+const bagKey=location.search==='?preview'?'gandomPreview':'gandom1'
+try{[bag,likes]=JSON.parse(localStorage[bagKey]||'[{},[]]')}catch{}
 const price=n=>'<span class="price">'+fa(n)+' <small>هزار تومان</small></span>'
 function choose(i){cat=i;q.value='';render();$('#cats').scrollIntoView({behavior:'smooth',block:'nearest'})}
 let photos=[]
-function picture(i){return photos[i]?'<span class="full-frame" style="--back:url('+photos[i]+')"><img loading="lazy" class="custom" alt="" src="'+photos[i]+'"></span>':'<span class="pic" style="'+tile(i)+'"></span>'}
+function picture(i){return photos[i]?'<span class="full-frame" style="--back:url('+photos[i]+')"><img loading="lazy" class="custom" alt="" src="'+photos[i]+'"></span>':i>=12?'<span style="display:grid;place-items:center;height:100%;background:#f7f1e6"><img alt="" style="width:55%;mix-blend-mode:multiply" src="'+document.querySelector('.logo img').src+'"></span>':'<span class="pic" style="'+tile(i)+'"></span>'}
 function step(i){return bag[i]?'<div class="step"><button aria-label="افزایش" onclick="change('+i+',1)">'+icon('plus')+'</button>'+fa(bag[i])+'<button aria-label="کاهش" onclick="change('+i+',-1)">'+icon('minus')+'</button></div>':'<button class="add" aria-label="افزودن '+items[i][0]+'" onclick="change('+i+',1)">'+icon('plus')+'</button>'}
 function change(i,d){bag[i]=(bag[i]||0)+d;if(!bag[i])delete bag[i];render();if(modal.open&&openBag)basket()}
 function like(i){likes=likes.includes(i)?likes.filter(j=>i!==j):[...likes,i];render()}
 const normal=s=>s.replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[آأ]/g,'ا').replace(/[\s‌]/g,'')
 $('#cats').innerHTML=names.map((n,i)=>'<button onclick="choose('+i+')">'+icon(['all','coffee','ice','tea','drink','cake','sun'][i])+n+'</button>').join('')
 function render(){
-try{localStorage.gandom1=JSON.stringify([bag,likes])}catch{}
+try{localStorage[bagKey]=JSON.stringify([bag,likes])}catch{}
 $('#count').textContent=fa(Object.values(bag).reduce((a,b)=>a+b,0))
 Array.from($('#cats').children).forEach((b,i)=>{b.className=i===cat?'active':'';b.setAttribute('aria-pressed',i===cat)})
 $('#heading').innerHTML=icon(cat===-1?'heart':'star')+(cat===-1?'علاقه‌مندی‌ها':q.value?'نتایج جستجو':cat?names[cat]:'منوی گندم')
@@ -305,7 +306,7 @@ q.oninput=()=>{if(cat>0)cat=0;render()}
 function detail(i){openBag=false;let [n,t,p]=items[i];panel.innerHTML='<div class="photo">'+picture(i)+'</div><h2>'+n+'</h2><p>'+details[i][1]+'</p><div class="ingredients"><strong>ترکیبات</strong> '+t+'</div>'+price(p)+'<button class="primary" onclick="change('+i+',1);modal.close()">افزودن به سفارش</button>';modal.showModal();modal.scrollTop=0}
 function basket(){
 openBag=true;let total=0
-panel.innerHTML='<h2>سفارش من</h2>'+Object.keys(bag).map(i=>{let [n,,p]=items[i];total+=p*bag[i];return '<div class="row"><div>'+n+'<br>'+price(p*bag[i])+'</div>'+step(i)+'</div>'}).join('')+(total?'<div class="row">مجموع'+price(total)+'</div><p>این منو نمونه است و سفارشی ثبت نمی‌شود.</p>':'<p>هنوز چیزی انتخاب نکردی.</p>')+'<button class="primary" onclick="modal.close()">بازگشت به منو</button>'
+panel.innerHTML='<h2>سفارش من</h2>'+Object.keys(bag).filter(i=>items[i]).map(i=>{let [n,,p]=items[i];total+=p*bag[i];return '<div class="row"><div>'+n+'<br>'+price(p*bag[i])+'</div>'+step(i)+'</div>'}).join('')+(total?'<div class="row">مجموع'+price(total)+'</div><p>این منو نمونه است و سفارشی ثبت نمی‌شود.</p>':'<p>هنوز چیزی انتخاب نکردی.</p>')+'<button class="primary" onclick="modal.close()">بازگشت به منو</button>'
 if(!modal.open)modal.showModal()
 }
 $('#grid').textContent='در حال دریافت منو…'
@@ -315,6 +316,9 @@ async function loadMenu(){
  const rows=preview?await draftStore('get'):await published()
  if(!rows)throw Error()
  const safe=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;")
+ items.length=details.length=rows.length
+ for(const k of Object.keys(bag))if(k>=rows.length)delete bag[k]
+ likes=likes.filter(i=>i<rows.length)
  for(let [i,r] of rows.entries()){
  items[i]=[safe(r.name),safe(r.ingredients),r.price,r.category]
  details[i]=[safe(r.english),safe(r.description)]
