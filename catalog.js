@@ -3,7 +3,7 @@ async function published(){
  const response=await fetch('menu.json',{cache:'no-cache'})
  if(!response.ok)throw Error('menu')
  const rows=await response.json()
- if(!Array.isArray(rows)||rows.length!==12||rows.some(r=>!r.name||!r.ingredients||!Number.isSafeInteger(r.price)||r.price<0||!categories[r.category]||!['name','ingredients','english','description','image'].every(k=>typeof r[k]==='string')||(r.image&&!/^data:image\/jpeg;base64,[a-zA-Z0-9+/=]+$/.test(r.image))))throw Error('data')
+ if(!Array.isArray(rows)||!rows.length||rows.some(r=>!r.name||!r.ingredients||!Number.isSafeInteger(r.price)||r.price<0||!categories[r.category]||!['name','ingredients','english','description','image'].every(k=>typeof r[k]==='string')||(r.image&&!/^data:image\/jpeg;base64,[a-zA-Z0-9+/=]+$/.test(r.image))))throw Error('data')
  return rows
 }
 function draftStore(action,value,base){
