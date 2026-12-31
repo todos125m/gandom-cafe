@@ -99,15 +99,15 @@ addEventListener('pageshow',syncMode)
 <div class="actions" id="tools"><button id="saveItem" form="edit" disabled>ذخیره پیش‌نویس</button><button type="button" id="preview" disabled>پیش‌نمایش منو ↗</button></div>
 <section><h2>انتشار روی سایت</h2>
 <div class="actions"><button class="solid" style="margin:12px 0;width:100%" id="download" disabled>ذخیره و انتشار</button><button class="danger" id="undo">حذف پیش‌نویس</button></div></section>
-</main><script src="menu-v4.js"></script><script>
+</main><script src="menu-v8.js"></script><script>
 const $=id=>document.getElementById(id),show=s=>$('notice').textContent=s,form=$('edit'),pick=$('pick'),fields=['name','english','category','price','description','ingredients']
 let stale=false,previous=0,rows,idx=0,img='',dirty=false,busy=false,base
 const lock=b=>{busy=b;for(const el of document.querySelectorAll('#tabs button,#extra,#preview,#saveItem'))el.disabled=b;form.querySelector('fieldset').disabled=b;$('download').disabled=b}
 function paint(){
  const photo=$('photo')
- photo.style.cssText=tile(idx)
+ photo.style.cssText=tile(tileFor(idx))
  photo.replaceChildren()
- if(idx>=12&&!img){photo.style.background='#f7f1e6';photo.textContent='گندم';photo.style.cssText+=';display:grid;place-items:center;color:#926732;font-size:24px;font-weight:bold'}
+ if(tileFor(idx)<0&&!img){photo.style.background='#f7f1e6';photo.textContent='گندم';photo.style.cssText+=';display:grid;place-items:center;color:#926732;font-size:24px;font-weight:bold'}
  else photo.textContent=''
  if(img){
  const frame=document.createElement('span'),pic=new Image()
@@ -123,7 +123,7 @@ $('cancel').onclick=()=>{idx=previous;display();show('')}
 function display(){
  const adding=idx===rows.length
  $('newItem').hidden=adding;$('existing').hidden=adding;$('newTitle').hidden=!adding
- $('resetImage').textContent=idx>=12?'حذف عکس':'بازگشت به عکس اصلی'
+ $('resetImage').textContent=tileFor(idx)<0?'حذف عکس':'بازگشت به عکس اصلی'
  $('saveItem').textContent=adding?'افزودن به پیش‌نویس':'ذخیره پیش‌نویس'
  const entry=rows[idx]||{name:'',english:'',price:'',description:'',ingredients:'',category:1,image:''}
  pick.replaceChildren(...rows.map((r,i)=>new Option(r.name,i)))
