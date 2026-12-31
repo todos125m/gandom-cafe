@@ -38,10 +38,41 @@ addEventListener('pageshow',syncMode)
 .dark .danger{color:#ffab96}
 .dark #notice{background:#302a26;color:#e8cea5;border:1px solid #514333}
 @media(max-width:440px){header{gap:7px}h1{font-size:19px;margin:0}a{font-size:14px}header{margin-bottom:14px}}
+
+#tabs{display:flex;gap:4px;background:#b8966121;border-radius:15px;padding:5px;margin:14px 0}
+#tabs button{flex:1;border:none;white-space:nowrap;background:transparent;color:inherit;padding:9px 3px;font-size:14px}
+#tabs button[aria-pressed=true]{background:#322820;color:#fff3da}
+.dark #tabs button[aria-pressed=true]{background:#ebc68c;color:#27201c}
+#cover{position:relative;border-radius:13px;overflow:hidden;aspect-ratio:3;background:#261f1b;margin:12px 0}
+#cover:empty:before{position:absolute;inset:0;background:url(menu.jpg) 24% top/135% auto;content:"";mask-image:linear-gradient(90deg,black 30%,transparent 70%)}
+#cover:empty:after{content:"کافه گندم";color:#ffe3b4;position:absolute;right:6%;top:32%;font-size:clamp(19px,5vw,36px);font-weight:800}
+#groups .line{display:flex;gap:9px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid #b98c4e40}
+#groups .line span{overflow-wrap:anywhere}
+#groups button{flex:none}
+#extra{margin:0;padding:0;border:none}
+#extra section{margin:0}
+#catForm{display:flex;gap:6px;margin-bottom:12px;padding:0;background:none;border:0}
+#catForm input{min-width:0}
+#catForm button{white-space:nowrap}
+#tools{margin-top:15px}
+#tabs button:disabled{opacity:.5}
 </style>
 <header><h1>ویرایش منوی گندم</h1><a href="./">منوی عمومی ↗</a><button type="button" id="mode" onclick="toggleTheme()" aria-label="تغییر تم"><svg viewBox="0 0 24 24"><path class="moon" d="M21 13A9 9 0 1 1 11 3a7.3 7.3 0 0 0 10 10Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></g></svg></button></header>
 <p>با «ذخیره و انتشار» همهٔ تغییرات پیش‌نویس روی منوی عمومی اعمال می‌شه.</p>
 <div id="notice" role="status">در حال دریافت منو…</div>
+<nav id="tabs" aria-label="بخش‌های مدیریت"><button aria-pressed="true" data-panel="edit">محصولات</button><button data-panel="groups">دسته‌بندی‌ها</button><button data-panel="bannerPanel">بنر سایت</button></nav>
+<fieldset id="extra" disabled>
+<section id="groups" hidden><h2>دسته‌بندی‌های منو</h2>
+<form id="catForm"><input id="groupName" maxlength="32" placeholder="مثلاً پیتزا" aria-label="نام دسته‌بندی" required><button class="solid" id="addGroup">＋ افزودن</button></form>
+<button id="stopRename" hidden>انصراف</button>
+<div id="groupList"></div></section>
+<section id="bannerPanel" hidden><h2>بنر بالای منو</h2>
+<p>اندازهٔ پیشنهادی <strong><bdi dir="ltr">۱۵۰۰ × ۵۰۰</bdi> پیکسل</strong> با نسبت افقی ۳ به ۱</p>
+<div id="cover"></div><p id="size"></p>
+<label>انتخاب تصویر بنر<input type="file" id="bannerFile" accept="image/*"></label>
+<p>تصویر جای کل بنر، از جمله نوشته‌های روی آن، قرار می‌گیرد. برای ابعاد دیگر، فضای خالی با پس‌زمینهٔ محو پر می‌شود.</p>
+<button id="restore">بازگشت به بنر اصلی</button></section>
+</fieldset>
 <form id="edit"><fieldset disabled>
 <button type="button" id="newItem" class="solid" style="width:100%;font-size:16px">＋ افزودن آیتم جدید</button>
 <div id="newTitle" hidden><div class="actions" style="justify-content:space-between"><h2>آیتم جدید</h2><button type="button" id="cancel">انصراف</button></div><p>نام، قیمت و ترکیبات رو وارد کن. اگر عکس نداری، فعلاً لوگوی کافه نمایش داده می‌شه.</p></div>
@@ -51,14 +82,14 @@ addEventListener('pageshow',syncMode)
 <div class="fields"><label>قیمت به هزار تومان<input id="price" inputmode="numeric" required maxlength="7"></label><label>دسته‌بندی<select id="category"></select></label></div>
 <label>توضیح کوتاه<textarea id="description" rows="2" maxlength="230"></textarea></label>
 <label>ترکیبات<textarea id="ingredients" rows="2" required maxlength="300"></textarea></label>
-<div class="actions"><button id="saveItem">ذخیره پیش‌نویس</button><button type="button" id="preview">پیش‌نمایش منو ↗</button></div>
 </fieldset></form>
+<div class="actions" id="tools"><button id="saveItem" form="edit" disabled>ذخیره پیش‌نویس</button><button type="button" id="preview" disabled>پیش‌نمایش منو ↗</button></div>
 <section><h2>انتشار روی سایت</h2><label>رمز انتشار<input id="pass" type="password" dir="ltr" autocomplete="off" placeholder="••••••••••••••••"></label><small>رمز فقط تا وقتی این صفحه بازه در فرم می‌مونه.</small>
 <div class="actions"><button class="solid" style="margin:12px 0;width:100%" id="download" disabled>ذخیره و انتشار</button><button class="danger" id="undo">حذف پیش‌نویس</button></div></section>
-<script src="live-menu.js"></script><script>
+<script src="menu-v4.js"></script><script>
 const $=id=>document.getElementById(id),show=s=>$('notice').textContent=s,form=$('edit'),pick=$('pick'),fields=['name','english','category','price','description','ingredients']
 let stale=false,previous=0,rows,idx=0,img='',dirty=false,busy=false,base
-const lock=b=>{busy=b;form.querySelector('fieldset').disabled=b;$('download').disabled=b}
+const lock=b=>{busy=b;for(const el of document.querySelectorAll('#tabs button,#extra,#preview,#saveItem'))el.disabled=b;form.querySelector('fieldset').disabled=b;$('download').disabled=b}
 function paint(){
  const photo=$('photo')
  photo.style.cssText=tile(idx)
@@ -87,43 +118,78 @@ function display(){
  for(const key of fields)$(key).value=entry[key]
  img=entry.image;$('file').value='';paint();dirty=false
 }
+let renaming=0
+function switchPanel(id){
+ for(const btn of document.querySelectorAll('#tabs button')){
+ const active=btn.dataset.panel===id;btn.setAttribute('aria-pressed',active);$(btn.dataset.panel).hidden=!active
+ }
+}
+for(const btn of document.querySelectorAll('#tabs button'))btn.onclick=()=>switchPanel(btn.dataset.panel)
+function refreshGroups(){
+ const prev=$('category').value
+ $('category').replaceChildren(...categories.slice(1).map((n,i)=>new Option(n,i+1)))
+ if(prev)$('category').value=prev
+ $('groupList').replaceChildren(...categories.slice(1).map((n,i)=>{
+ const line=document.createElement('div'),name=document.createElement('span'),button=document.createElement('button')
+ line.className='line';name.textContent=n+' · '+rows.filter(r=>r.category===i+1).length.toLocaleString('fa-IR')+' محصول'
+ button.textContent='ویرایش';button.onclick=()=>{renaming=i+1;$('groupName').value=n;$('groupName').focus();$('addGroup').textContent='ثبت نام';$('stopRename').hidden=false}
+ line.append(name,button);return line
+ }))
+}
+function resetGroup(){renaming=0;$('groupName').value='';$('addGroup').textContent='＋ افزودن';$('stopRename').hidden=true}
+$('stopRename').onclick=resetGroup
+$('catForm').onsubmit=e=>{
+ e.preventDefault()
+ const n=$('groupName').value.trim().replace(/\s+/g,' ')
+ const key=s=>s.replace(/[\s‌]/g,'').replaceAll('ي','ی').replaceAll('ك','ک').toLowerCase()
+ if(!key(n)||categories.some((v,i)=>(!renaming||i!==renaming)&&key(v)===key(n))){show('یک نام تازه و غیرتکراری وارد کن.');return}
+ if(!renaming&&categories.length>60){show('حداکثر ۶۰ دسته مجازه.');return}
+ categories[renaming||categories.length]=n
+ resetGroup();refreshGroups();show('دسته‌بندی در فهرست محصولات آماده است. برای اعمال روی سایت، ذخیره و انتشار رو بزن.')
+}
+$('restore').onclick=()=>{banner='';$('bannerFile').value='';drawBanner($('cover'));$('size').textContent='بنر اصلی انتخاب شد.';show('برای اعمال بنر، ذخیره و انتشار رو بزن.')}
 async function start(){
  try{
- const current=await published();base=JSON.stringify(current)
+ const current=await published();unpack(current);base=JSON.stringify(pack(current.items||current))
  let stored=await draftStore('get')
- let use=stored&&JSON.stringify(stored)!==base
- if(use&&await draftStore('getBase')!==base)stale=use=confirm('منوی عمومی تغییر کرده. پیش‌نویس قبلی رو باز کنیم؟ لغو یعنی نمایش نسخهٔ عمومی.')
- rows=use?stored:current
- $('category').replaceChildren(...categories.slice(1).map((n,i)=>new Option(n,i+1)))
+ let use=stored&&JSON.stringify(Array.isArray(stored)?pack(stored):stored)!==base
+ if(use&&await draftStore('getBase')!==base&&await draftStore('getBase')!==JSON.stringify(current.items||current))stale=use=confirm('منوی عمومی تغییر کرده. پیش‌نویس قبلی رو باز کنیم؟ لغو یعنی نمایش نسخهٔ عمومی.')
+ rows=unpack(use?stored:current);refreshGroups();drawBanner($('cover'))
  display();lock(false);show(use?'پیش‌نویس این دستگاه باز شد.':'نسخهٔ منتشرشده آمادهٔ ویرایشه.')
  }catch{show('دریافت منو یا دسترسی به حافظهٔ مرورگر ممکن نشد. صفحه رو دوباره باز کن.')}
 }
 form.oninput=e=>{if(e.target!==pick&&e.target!==$('file')){dirty=true;show('تغییرات ذخیره نشده.')} }
 pick.onchange=()=>{if(dirty&&!confirm('تغییرات ذخیره‌نشده کنار گذاشته بشه؟')){pick.value=idx;return}idx=+pick.value;display();show('')}
 $('resetImage').onclick=()=>{img='';$('file').value='';paint();dirty=true;show('برای ثبت تغییر، پیش‌نویس رو ذخیره کن.')}
-$('file').onchange=async()=>{
- const f=$('file').files[0];if(!f)return
+for(const field of ['file','bannerFile'])$(field).onchange=async()=>{
+ const cover=field==='bannerFile'
+ const f=$(field).files[0];if(!f)return
  lock(true)
  try{
  if(!f.type.startsWith('image/')||f.type.includes('svg')||f.size>25000000)throw Error()
  let im
  try{im=await createImageBitmap(f,{imageOrientation:'from-image'})}
  catch{const url=URL.createObjectURL(f);try{im=new Image();im.src=url;await im.decode()}finally{URL.revokeObjectURL(url)}}
- const ratio=Math.min(1,1000/Math.max(im.width,im.height)),c=document.createElement('canvas')
+ const ratio=Math.min(1,(cover?1600:1000)/Math.max(im.width,im.height)),c=document.createElement('canvas')
  c.width=Math.max(1,Math.round(im.width*ratio));c.height=Math.max(1,Math.round(im.height*ratio))
  const ctx=c.getContext('2d');ctx.fillStyle='#faf7f2';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(im,0,0,c.width,c.height);im.close?.()
- let quality=.87;do{img=c.toDataURL('image/jpeg',quality);quality-=.1}while(img.length>360000&&quality>.45);paint();dirty=true;show('عکس آماده شد. پیش‌نویس رو ذخیره کن.')
- }catch{show('این عکس باز نشد. یک عکس JPG، PNG یا WebP زیر ۲۵ مگابایت انتخاب کن.');$('file').value=''}
+ let result,quality=.88;do{result=c.toDataURL('image/jpeg',quality);quality-=.08}while(result.length>(cover?620000:460000)&&quality>.1)
+ if(result.length>(cover?650000:500000))throw Error()
+ if(cover){banner=result;drawBanner($('cover'));$('size').textContent='ابعاد تصویر آمادهٔ انتشار \u2066'+c.width.toLocaleString('fa-IR')+' × '+c.height.toLocaleString('fa-IR')+'\u2069 پیکسل';show('بنر آماده شد. پیش‌نمایش رو ببین یا ذخیره و انتشار رو بزن.');return}
+ img=result;paint();dirty=true;show('عکس آماده شد. پیش‌نویس رو ذخیره کن.')
+ }catch{show('این عکس باز نشد. یک عکس JPG، PNG یا WebP زیر ۲۵ مگابایت انتخاب کن.');$(field).value=''}
  finally{lock(false)}
 }
 async function save(){
- if(busy||!form.reportValidity())return false
+ if(busy)return false
+ if($('groupName').value.trim()){switchPanel('groups');show('اول نام دسته را ثبت یا پاک کن.');return false}
+ if(!form.checkValidity()){switchPanel('edit');form.reportValidity();return false}
  const row=Object.fromEntries(fields.map(k=>[k,$(k).value.trim()]))
  const price=row.price.replace(/[۰-۹٠-٩]/g,c=>c.charCodeAt(0)&15)
  if(!/^\d{1,7}$/.test(price)||!row.name||!row.ingredients){show('نام و ترکیبات رو بنویس و قیمت رو با عدد صحیح وارد کن.');return false}
  const adding=idx===rows.length;const next=rows.slice();next[idx]={...row,price:Number(price),category:+row.category,image:img}
  lock(true)
- try{await draftStore('save',next,stale?'stale':base);rows=next;display();show(adding?row.name+' به پیش‌نویس اضافه شد.':'پیش‌نویس روی این دستگاه ذخیره شد.');return true}
+ try{await draftStore('save',pack(next),stale?'stale':base);rows=next;refreshGroups();display();show(adding?row.name+' به پیش‌نویس اضافه شد.':'پیش‌نویس روی این دستگاه ذخیره شد.');return true}
  catch{show('ذخیره انجام نشد. فضای ذخیره‌سازی مرورگر رو بررسی کن.');return false}
  finally{lock(false)}
 }
@@ -135,13 +201,13 @@ $('download').onclick=async()=>{
  if(!await save())return
  lock(true);show('در حال انتشار…')
  try{
- const res=await fetch(endpoint,{method:'PUT',redirect:'error',signal:AbortSignal.timeout(45000),headers:{Authorization:'Bearer '+encodeURIComponent($('pass').value),'If-Match':revision,'Content-Type':'application/json'},body:JSON.stringify(rows)})
+ const res=await fetch(endpoint,{method:'PUT',redirect:'error',signal:AbortSignal.timeout(45000),headers:{Authorization:'Bearer '+encodeURIComponent($('pass').value),'If-Match':revision,'Content-Type':'application/json'},body:JSON.stringify(pack(rows))})
  if(res.status===429){show('تعداد تلاش‌ها زیاد بوده. چند دقیقه دیگه دوباره امتحان کن.');return}
  if(res.status===403){$('pass').value='';show('رمز انتشار پذیرفته نشد.');return}
  if(res.status===409){stale=true;show('منو روی دستگاه دیگه‌ای تغییر کرده. صفحه رو تازه کن.');return}
  if(res.status===413||res.status===422){show('حجم عکس‌ها یا اطلاعات آیتم‌ها رو بررسی کن.');return}
  if(!res.ok)throw Error()
- revision=res.headers.get('etag');base=JSON.stringify(rows)
+ revision=res.headers.get('etag');base=JSON.stringify(pack(rows))
  await draftStore('delete').catch(()=>{})
  show('تغییرات منتشر شد. منوی عمومی رو تازه کن.')
  }catch{show('انتشار تأیید نشد. پیش‌نویس ذخیره شده، منوی عمومی رو بررسی کن.')}
@@ -149,5 +215,5 @@ $('download').onclick=async()=>{
 }
 $('undo').onclick=async()=>{if(!busy&&confirm('پیش‌نویس این دستگاه پاک بشه؟')){await draftStore('delete');location.reload()}}
 addEventListener('pagehide',()=>{$('pass').value=''})
-start()
+lock(true);start()
 </script></html>
