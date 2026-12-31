@@ -58,6 +58,19 @@ addEventListener('pageshow',syncMode)
 #tabs button:disabled{opacity:.5}
 </style>
 <header><h1>ویرایش منوی گندم</h1><a href="./">منوی عمومی ↗</a><button type="button" id="mode" onclick="toggleTheme()" aria-label="تغییر تم"><svg viewBox="0 0 24 24"><path class="moon" d="M21 13A9 9 0 1 1 11 3a7.3 7.3 0 0 0 10 10Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></g></svg></button></header>
+<style>
+#login{max-width:390px;margin:clamp(38px,13vh,145px) auto 0;padding:32px 25px;box-shadow:0 18px 48px #3524140a}
+#login h2{text-align:center;font-size:22px}#login input{margin-top:6px}
+#login button{width:100%;font-size:16px;margin-top:8px}
+#loginStatus{margin:10px 0 0;text-align:center}
+#loginStatus:empty{display:none}
+#login svg{display:block;width:48px;margin:0 auto 12px;color:#ae8048}
+</style>
+<form id="login"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M24 46V15M24 16Q16 10 24 2Q32 10 24 16ZM24 26Q11 25 11 12Q23 15 24 26ZM24 26Q37 25 37 12Q25 15 24 26ZM24 39Q10 38 10 25Q23 28 24 39ZM24 39Q38 38 38 25Q25 28 24 39Z"/></svg>
+<h2>ورود به پنل مدیریت</h2>
+<label>رمز عبور<input id="pass" type="password" dir="ltr" autocomplete="current-password" required></label>
+<button id="enter" class="solid">ورود</button><p id="loginStatus" role="status"></p></form>
+<main id="dashboard" hidden><button id="logout">خروج از پنل</button>
 <p>با «ذخیره و انتشار» همهٔ تغییرات پیش‌نویس روی منوی عمومی اعمال می‌شه.</p>
 <div id="notice" role="status">در حال دریافت منو…</div>
 <nav id="tabs" aria-label="بخش‌های مدیریت"><button aria-pressed="true" data-panel="edit">محصولات</button><button data-panel="groups">دسته‌بندی‌ها</button><button data-panel="bannerPanel">بنر سایت</button></nav>
@@ -84,9 +97,9 @@ addEventListener('pageshow',syncMode)
 <label>ترکیبات<textarea id="ingredients" rows="2" required maxlength="300"></textarea></label>
 </fieldset></form>
 <div class="actions" id="tools"><button id="saveItem" form="edit" disabled>ذخیره پیش‌نویس</button><button type="button" id="preview" disabled>پیش‌نمایش منو ↗</button></div>
-<section><h2>انتشار روی سایت</h2><label>رمز انتشار<input id="pass" type="password" dir="ltr" autocomplete="off" placeholder="••••••••••••••••"></label><small>رمز فقط تا وقتی این صفحه بازه در فرم می‌مونه.</small>
+<section><h2>انتشار روی سایت</h2>
 <div class="actions"><button class="solid" style="margin:12px 0;width:100%" id="download" disabled>ذخیره و انتشار</button><button class="danger" id="undo">حذف پیش‌نویس</button></div></section>
-<script src="menu-v4.js"></script><script>
+</main><script src="menu-v4.js"></script><script>
 const $=id=>document.getElementById(id),show=s=>$('notice').textContent=s,form=$('edit'),pick=$('pick'),fields=['name','english','category','price','description','ingredients']
 let stale=false,previous=0,rows,idx=0,img='',dirty=false,busy=false,base
 const lock=b=>{busy=b;for(const el of document.querySelectorAll('#tabs button,#extra,#preview,#saveItem'))el.disabled=b;form.querySelector('fieldset').disabled=b;$('download').disabled=b}
@@ -194,16 +207,16 @@ async function save(){
  finally{lock(false)}
 }
 form.onsubmit=e=>{e.preventDefault();save()}
-$('preview').onclick=async()=>{if(await save())location.href='./?preview'}
+$('preview').onclick=async()=>{const tab=window.open('about:blank','_blank');if(tab)tab.opener=null;if(await save()){if(tab)tab.location.replace('./?preview');else show('برای پیش‌نمایش، باز شدن تب جدید رو مجاز کن.')}else tab?.close()}
 $('download').onclick=async()=>{
  if(stale||!revision){show('این پیش‌نویس قدیمیه. قبل از انتشار نسخهٔ جدید سایت رو باز کن.');return}
- if(!$('pass').value){show('رمز انتشار رو وارد کن.');$('pass').focus();return}
+
  if(!await save())return
  lock(true);show('در حال انتشار…')
  try{
- const res=await fetch(endpoint,{method:'PUT',redirect:'error',signal:AbortSignal.timeout(45000),headers:{Authorization:'Bearer '+encodeURIComponent($('pass').value),'If-Match':revision,'Content-Type':'application/json'},body:JSON.stringify(pack(rows))})
+ const res=await fetch(endpoint,{method:'PUT',redirect:'error',signal:AbortSignal.timeout(45000),headers:{Authorization:'Bearer '+token,'If-Match':revision,'Content-Type':'application/json'},body:JSON.stringify(pack(rows))})
  if(res.status===429){show('تعداد تلاش‌ها زیاد بوده. چند دقیقه دیگه دوباره امتحان کن.');return}
- if(res.status===403){$('pass').value='';show('رمز انتشار پذیرفته نشد.');return}
+ if(res.status===401||res.status===403){signout('زمان ورود تموم شده. پیش‌نویس ذخیره شد. دوباره وارد شو.');return}
  if(res.status===409){stale=true;show('منو روی دستگاه دیگه‌ای تغییر کرده. صفحه رو تازه کن.');return}
  if(res.status===413||res.status===422){show('حجم عکس‌ها یا اطلاعات آیتم‌ها رو بررسی کن.');return}
  if(!res.ok)throw Error()
@@ -214,6 +227,32 @@ $('download').onclick=async()=>{
  finally{lock(false)}
 }
 $('undo').onclick=async()=>{if(!busy&&confirm('پیش‌نویس این دستگاه پاک بشه؟')){await draftStore('delete');location.reload()}}
-addEventListener('pagehide',()=>{$('pass').value=''})
-lock(true);start()
+let token='',timer
+const authURL=endpoint.slice(0,-4)
+function signout(message=''){
+ clearTimeout(timer)
+ const old=token;token=''
+ $('dashboard').hidden=true;$('login').hidden=false;$('pass').value=''
+ $('loginStatus').textContent=message
+ if(old)fetch(authURL+'logout',{method:'POST',headers:{Authorization:'Bearer '+old},keepalive:true,redirect:'error'}).catch(()=>{})
+}
+$('logout').onclick=()=>{signout();location.reload()}
+$('login').onsubmit=async e=>{
+ e.preventDefault()
+ if($('enter').disabled)return
+ $('enter').disabled=true;$('loginStatus').textContent='در حال ورود…'
+ try{
+ const res=await fetch(authURL+'login',{method:'POST',headers:{Authorization:'Bearer '+encodeURIComponent($('pass').value)},redirect:'error',signal:AbortSignal.timeout(15000)})
+ if(res.status===403||res.status===429){$('loginStatus').textContent=res.status===403?'رمز عبور درست نیست.':'چند دقیقه دیگه دوباره امتحان کن.';$('pass').select();return}
+ if(!res.ok)throw Error()
+ const data=await res.json()
+ if(!data.token)throw Error()
+ token=data.token;$('pass').value='';$('login').hidden=true;$('dashboard').hidden=false
+ timer=setTimeout(()=>signout('دو ساعت گذشت. برای ادامه دوباره وارد شو.'),7200000)
+ if(!rows){lock(true);await start()}
+ }catch{$('loginStatus').textContent='اتصال به سرویس ورود برقرار نشد. دوباره امتحان کن.'}
+ finally{$('enter').disabled=false}
+}
+addEventListener('pagehide',()=>signout())
+lock(true)
 </script></html>
