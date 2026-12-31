@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="fa" dir="rtl" class="dark">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#faf7f2"><script>
+<meta name="theme-color" content="#171617"><script>
 const categories=['همه آیتم‌ها']
 const photoNames=["اسپرسو","آمریکانو","لانگ بلک","قهوه مخصوص گندم","کاپوچینو","لاته","لاته طعم‌دار","کارامل ماکیاتو","موکا","دالگونا","هات چاکلت","هات چاکلت فرانسوی","وایت چاکلت","وایت چاکلت ادموند","نسکافه کلاسیک","شیر نسکافه","شیر کاکائو","آیس آمریکانو","آیس لاته","آیس کارامل","آفوگاتو","قهوه فرانسه","قهوه ترک","قهوه یونانی","کیک خیس","پای سیب دارچینی","اسموتی مخصوص","شیر موز","شیر خرما","شیر موز مغزدار","شیر موز خرما","آب زرشک","بستنی یک اسکوپ","موهیتو مخصوص گندم","لیموناد","شیک شکلات","شیک نوتلا","شیک وانیل","شیک کارامل","شیک اسپرسو","شیک موز","شیک پروتئین","چای تک‌نفره فرنچ","چای طعم‌دار","چای ترش","چای سبز","چای با لیموی تازه","چای مراکشی","چای کرک","چای ماسالا","دمنوش آرام‌بخش","دمنوش بهارنارنج و دارچین","دمنوش سرماخوردگی","دمنوش به‌لیمو","سرویس چای ۷ نفره","چای زعفران فرنچ","چای زعفران لیوانی","پاستا چیکن آلفردو","پاستا چیکن تنوری","پاستا بیف تنوری","پاستا بیف","پاستا چیکن پستو","سالاد سزار گریل","سالاد ماکارونی ژامبون","سالاد ماکارونی فیله مرغ","سالاد فصل مخصوص","اسنک مرغ","اسنک ژامبون","سیب‌زمینی","سیب‌زمینی پنیری","سیب‌زمینی تنوری","ساندویچ دونر گوشت","ساندویچ دونر مرغ","ساندویچ دونر میکس","ساندویچ پیرویی","ساندویچ پیرویی پنیری","ساندویچ سرد (خشک)","ساندویچ کوکتل","برگر ۷۰ درصد","چیزبرگر ۷۰ درصد","برگر گوشت دست‌ساز","چیزبرگر دست‌ساز","رویال برگر شرکتی","رویال برگر دست‌ساز","هات داگ","هات داگ پنیری","برگر ۳۰ درصد","چیزبرگر ۳۰ درصد","چیز ژامبون","املت مخصوص","قیساوا","پنیر پیتزا ۱۰۰ گرم"]
 const photoCache=new Map()
@@ -82,13 +82,11 @@ function setMode(dark){
  const b=document.getElementById('mode')
  if(b)b.title=b.ariaLabel=dark?'حالت روشن':'حالت تاریک'
 }
-const systemMode=matchMedia('(prefers-color-scheme:dark)')
 function readMode(){try{return localStorage.getItem('gandom.theme')}catch{return null}}
-function syncMode(){setMode((readMode()|| (systemMode.matches?'dark':'light'))==='dark')}
+function syncMode(){setMode(readMode()!=='light')}
 function toggleTheme(){const d=!document.documentElement.classList.contains('dark');setMode(d);try{localStorage.setItem('gandom.theme',d?'dark':'light')}catch{}}
 syncMode()
 addEventListener('storage',e=>{if(e.key==='gandom.theme')syncMode()})
-systemMode.addEventListener('change',()=>{if(!readMode())syncMode()})
 addEventListener('DOMContentLoaded',syncMode)
 addEventListener('pageshow',syncMode)
 </script><style>
